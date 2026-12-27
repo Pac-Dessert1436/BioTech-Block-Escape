@@ -82,12 +82,13 @@ Public NotInheritable Class Program
     End Sub
 
     Protected Overrides Function OnUserCreate() As Boolean
+        Font = PgeFont.Cga()
         SetPixelMode(Pixel.Mode.Mask)
         currGameState = GameState.Playing
-        timeTaken = 0 
+        timeTaken = 0
         hasFirstMove = False
         InitBlocks()
-        Return True 
+        Return True
     End Function
 
     Protected Overrides Function OnUserUpdate(elapsedTime As Single) As Boolean
@@ -194,7 +195,7 @@ Public NotInheritable Class Program
                 Dim drawX As Integer = x * TILE_SIZE + GAME_OFFSET_X
                 Dim drawY As Integer = y * TILE_SIZE + GAME_OFFSET_Y
                 ' Draw grid cell (gray border for clarity)
-                DrawRect(drawX, drawY, TILE_SIZE, TILE_SIZE, Presets.Gray)
+                DrawRect(drawX, drawY, TILE_SIZE, TILE_SIZE, Presets.Grey)
             Next x
         Next y
 
